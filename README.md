@@ -93,8 +93,8 @@ Google-Motorola  →  Microsoft Surface  →  Planet  →  Amazon  →  Maxar  �
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=siddsdixit&show_icons=true&hide_border=true&bg_color=00000000&title_color=E08263&icon_color=E08263&text_color=9A8676&include_all_commits=true&count_private=true" alt="GitHub stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=siddsdixit&layout=compact&hide_border=true&bg_color=00000000&title_color=E08263&text_color=9A8676&hide=html,css" alt="Top languages" />
+<img height="170" src="stats/stats.svg" alt="GitHub stats" />
+<img height="170" src="stats/top-langs.svg" alt="Top languages" />
 
 <br><br>
 
