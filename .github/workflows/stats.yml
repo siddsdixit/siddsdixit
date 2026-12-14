@@ -1,0 +1,45 @@
+name: Update GitHub stats cards
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch github-readme-stats
+        run: git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install and start local card server
+        working-directory: /tmp/grs
+        env:
+          PAT_1: ${{ secrets.STATS_PAT }}
+        run: |
+          npm install --no-audit --no-fund
+          nohup node express.js > /tmp/grs.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:9000 >/dev/null && break; sleep 1; done
+
+      - name: Render cards
+        run: |
+          mkdir -p stats
+          curl -sf "localhost:9000/api?username=siddsdixit&show_icons=true&hide_border=true&bg_color=00000000&title_color=E08263&icon_color=E08263&text_color=9A8676&include_all_commits=true&count_private=true" -o stats/stats.svg
+          curl -sf "localhost:9000/api/top-langs/?username=siddsdixit&layout=compact&hide_border=true&bg_color=00000000&title_color=E08263&text_color=9A8676&hide=html,css&count_private=true" -o stats/top-langs.svg
+          grep -q '<svg' stats/stats.svg && grep -q '<svg' stats/top-langs.svg
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats
+          git diff --cached --quiet || (git commit -m "chore: refresh stats cards" && git push)
